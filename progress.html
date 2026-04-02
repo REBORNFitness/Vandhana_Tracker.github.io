@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REBORN FITNESS — Vandhana 4M Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fire:#E84010; --gold:#D4880A; --dark:#1A1A1A;
+  --bg:#F5F4F0; --bg2:#ECEAE4; --card:#FFFFFF;
+  --border:#DDDBD4; --border2:#C8C5BC;
+  --text:#1A1A1A; --muted:#7A7670; --muted2:#A8A49C;
+  --green:#16A34A; --green-bg:#DCFCE7; --green-border:#86EFAC;
+  --amber:#B45309; --amber-bg:#FEF3C7; --amber-border:#FCD34D;
+  --push-c:#E84010; --pull-c:#1D6EE8; --agility-c:#7C3AED;
+  --step-c:#0891B2; --core-c:#DB2777; --flex-c:#16A34A; --rest-c:#9CA3AF;
+  --shadow:0 1px 4px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.04);
+  --shadow-lg:0 4px 24px rgba(0,0,0,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;min-height:100vh;}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg,#fff 0%,#FFF8F5 60%,#FFF2EC);
+  border-bottom:3px solid var(--fire);
+  padding:40px 36px 32px;
+  position:relative;overflow:hidden;
+}
+.header::after{
+  content:'REBORN';
+  position:absolute;font-family:'Bebas Neue',sans-serif;
+  font-size:220px;color:rgba(232,64,16,0.04);
+  right:-16px;top:-10px;letter-spacing:-10px;pointer-events:none;
+}
+.brand{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:6px;color:var(--fire);margin-bottom:12px;font-weight:700;}
+.header h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,8vw,80px);letter-spacing:4px;line-height:.88;color:var(--dark);}
+.header h1 span{color:var(--fire);}
+.header-row{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;}
+.htag{
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;
+  color:var(--muted);background:#fff;
+  border:1px solid var(--border2);padding:5px 14px;border-radius:4px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+}
+.htag b{color:var(--fire);}
+
+/* LEGEND BAR */
+.legend-bar{
+  display:flex;gap:0;overflow-x:auto;
+  background:#fff;border-bottom:1px solid var(--border);
+}
+.leg-item{
+  display:flex;align-items:center;gap:8px;
+  padding:14px 20px;border-right:1px solid var(--border);flex-shrink:0;
+}
+.leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+.leg-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700;}
+
+/* STATS */
+.stats-bar{display:flex;background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;}
+.stat{padding:18px 24px;border-right:1px solid var(--border);text-align:center;min-width:110px;flex-shrink:0;}
+.stat .sv{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--fire);line-height:1;display:block;}
+.stat .sl{font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:3px;}
+
+/* TABS */
+.tabs{display:flex;background:#fff;border-bottom:2px solid var(--border);overflow-x:auto;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.tab{
+  font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;color:var(--muted);
+  padding:16px 28px;border:none;background:none;cursor:pointer;
+  border-bottom:3px solid transparent;margin-bottom:-2px;
+  transition:all .2s;white-space:nowrap;flex-shrink:0;
+}
+.tab:hover{color:var(--text);background:var(--bg);}
+.tab.active{color:var(--fire);border-bottom-color:var(--fire);background:#FFF8F5;}
+
+/* MONTH */
+.month{display:none;padding:32px 36px 64px;max-width:1200px;margin:0 auto;}
+.month.active{display:block;}
+.month-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px;}
+.month-title{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:4px;color:var(--dark);line-height:1;}
+.month-title small{font-size:20px;color:var(--fire);display:block;letter-spacing:4px;margin-top:2px;}
+.prog-wrap{flex:1;max-width:300px;min-width:180px;padding-top:8px;}
+.prog-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);
+  display:flex;justify-content:space-between;margin-bottom:8px;font-weight:700;}
+.prog-track{height:6px;background:var(--border);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(to right,var(--fire),var(--gold));border-radius:4px;width:0;transition:width .5s;}
+
+/* PHASE BADGE */
+.phase-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#FFF3EE;border:1px solid rgba(232,64,16,.2);
+  border-radius:6px;padding:7px 18px;margin-bottom:20px;
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:3px;color:var(--fire);font-weight:700;
+}
+
+/* WEEK */
+.week-block{
+  margin-bottom:20px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.week-head{
+  background:linear-gradient(to right,#FFF8F5,#fff);
+  border-bottom:1px solid var(--border);
+  padding:12px 20px;display:flex;justify-content:space-between;align-items:center;
+}
+.week-head .wn{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:4px;color:var(--fire);}
+.week-head .wd{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700;}
+
+/* COL HEADERS */
+.col-head{
+  display:grid;grid-template-columns:80px 26px 1fr 200px 130px;
+  background:var(--bg2);border-bottom:1px solid var(--border);
+}
+.ch{padding:10px 14px;font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;
+  color:var(--fire);font-weight:700;border-right:1px solid var(--border);}
+.ch:last-child{border-right:none;}
+
+/* DAY ROW */
+.day-row{
+  display:grid;grid-template-columns:80px 26px 1fr 200px 130px;
+  align-items:stretch;
+  border-bottom:1px solid var(--border);
+  transition:background .15s;
+}
+.day-row:last-child{border-bottom:none;}
+.day-row.done{background:#F0FDF4;border-left:4px solid var(--green);}
+.day-row.partial{background:#FFFBEB;border-left:4px solid var(--amber);}
+.day-row.rest-row{background:#FAFAF9;}
+
+/* TYPE STRIPE */
+.type-stripe{width:26px;display:flex;align-items:stretch;border-right:1px solid var(--border);}
+.ts-inner{width:100%;display:flex;align-items:center;justify-content:center;}
+.ts-text{
+  font-family:'Bebas Neue',sans-serif;font-size:7px;letter-spacing:2px;
+  writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);
+  opacity:.9;white-space:nowrap;
+}
+
+/* DATE CELL */
+.date-cell{
+  padding:14px 12px;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.dc-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--dark);line-height:1;}
+.dc-day{font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-top:2px;}
+
+/* WORKOUT CELL */
+.wo-cell{padding:14px 18px;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;gap:6px;}
+.wo-focus{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:1px;font-weight:700;margin-bottom:0;}
+.wo-ex{font-size:11.5px;color:var(--muted);font-family:'Barlow',sans-serif;line-height:1.6;}
+
+/* WALK CELL */
+.walk-cell{padding:14px 18px;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;gap:4px;}
+.walk-dur{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:1px;font-weight:700;margin-bottom:0;}
+.walk-note{font-size:11px;color:var(--muted);font-family:'Barlow',sans-serif;line-height:1.5;}
+
+/* CHECK CELL */
+.check-cell{padding:12px 16px;display:flex;flex-direction:column;gap:10px;justify-content:center;}
+.cg{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:4px 0;}
+.cb{
+  width:22px;height:22px;border:2px solid var(--border2);border-radius:5px;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0;
+  background:#fff;
+}
+.cb.on{background:var(--green);border-color:var(--green);}
+.cb.on::after{content:'✓';color:#fff;font-size:12px;font-weight:700;}
+.cb.walk-cb.on{background:var(--amber);border-color:var(--amber);}
+.cl{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:700;}
+
+/* NOTES */
+.note-row{
+  grid-column:1/-1;
+  padding:10px 20px 14px 122px;
+  border-top:1px dashed var(--border);
+  background:rgba(0,0,0,.015);
+  display:none;
+}
+.day-row.show-note + .note-row,
+.note-row.visible{display:flex;align-items:center;gap:10px;}
+.note-wrap{display:flex;align-items:center;gap:10px;width:100%;}
+.note-input{
+  flex:1;border:1px solid var(--border2);border-radius:6px;
+  padding:8px 12px;font-family:'Barlow',sans-serif;font-size:12px;
+  color:var(--text);background:#fff;outline:none;
+  transition:border .2s;
+}
+.note-input:focus{border-color:var(--fire);}
+.save-btn{
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;font-weight:700;
+  padding:8px 16px;background:var(--fire);color:#fff;border:none;border-radius:6px;
+  cursor:pointer;transition:background .15s;white-space:nowrap;
+}
+.save-btn:hover{background:#c43510;}
+.saved-note{font-size:11px;color:var(--green);font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;font-weight:700;display:none;}
+.note-toggle{
+  font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;
+  color:var(--muted2);border:1px solid var(--border);border-radius:4px;padding:3px 8px;
+  cursor:pointer;background:none;transition:all .15s;margin-left:4px;
+}
+.note-toggle:hover{color:var(--fire);border-color:var(--fire);}
+.note-toggle.has-note{color:var(--amber);border-color:var(--amber);}
+
+.rest-span{grid-column:3/5;display:flex;align-items:center;padding:14px 18px;gap:10px;}
+.rest-big{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:4px;color:var(--muted);font-weight:700;}
+
+/* SAVE ALL BANNER */
+.save-banner{
+  position:fixed;bottom:24px;right:24px;z-index:999;
+  background:var(--fire);color:#fff;
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:3px;font-weight:700;
+  padding:12px 24px;border-radius:8px;cursor:pointer;
+  box-shadow:0 4px 20px rgba(232,64,16,.35);
+  display:none;transition:all .2s;
+}
+.save-banner:hover{background:#c43510;transform:translateY(-2px);}
+.save-banner.show{display:block;}
+
+/* EXPORT */
+.export-bar{
+  background:#fff;border-top:1px solid var(--border);
+  padding:20px 36px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.export-btn{
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;font-weight:700;
+  padding:10px 24px;border-radius:6px;cursor:pointer;border:none;transition:all .15s;
+}
+.export-btn.primary{background:var(--fire);color:#fff;}
+.export-btn.primary:hover{background:#c43510;}
+.export-btn.secondary{background:var(--bg2);color:var(--text);border:1px solid var(--border2);}
+.export-btn.secondary:hover{background:var(--border);}
+.export-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700;}
+
+@media(max-width:700px){
+  .month{padding:16px;}
+  .day-row,.col-head{grid-template-columns:64px 20px 1fr 130px;}
+  .walk-cell,.ch:nth-child(4){display:none;}
+  .header::after{display:none;}
+  .header{padding:24px 20px 20px;}
+  .tabs .tab{padding:14px 18px;font-size:12px;}
+  .note-row{padding:10px 14px;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">⚡ REBORN FITNESS — CLIENT TRANSFORMATION PROGRAM</div>
+  <h1>VANDHANA<br><span>4-MONTH DAILY TRACKER</span></h1>
+  <div class="header-row">
+    <div class="htag">START: <b>1 APR 2026</b></div>
+    <div class="htag">END: <b>30 JUL 2026</b></div>
+    <div class="htag">WORKOUT: <b>1 HR / DAY</b></div>
+    <div class="htag">WALKING: <b>1 HR / DAY</b></div>
+    <div class="htag">GOAL: <b>65.5 → 55 KG</b></div>
+    <div class="htag">SUNDAY: <b>FULL REST</b></div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend-bar">
+  <div class="leg-item"><div class="leg-dot" style="background:var(--push-c)"></div><div class="leg-label">MON — PUSH</div></div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--agility-c)"></div><div class="leg-label">TUE — AGILITY</div></div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--pull-c)"></div><div class="leg-label">WED — PULL</div></div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--step-c)"></div><div class="leg-label">THU — STEP BOARD</div></div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--core-c)"></div><div class="leg-label">FRI — CORE + CARDIO</div></div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--flex-c)"></div><div class="leg-label">SAT — FLEXIBILITY</div></div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--rest-c)"></div><div class="leg-label">SUN — REST</div></div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><span class="sv" id="s-total">0</span><span class="sl">DAYS COMPLETE</span></div>
+  <div class="stat"><span class="sv" id="s-wo">0</span><span class="sl">WORKOUTS ✓</span></div>
+  <div class="stat"><span class="sv" id="s-walk">0</span><span class="sl">WALKS ✓</span></div>
+  <div class="stat"><span class="sv" id="s-streak">0</span><span class="sl">STREAK 🔥</span></div>
+  <div class="stat"><span class="sv" id="s-pct">0%</span><span class="sl">OVERALL %</span></div>
+  <div class="stat"><span class="sv" id="s-week">W1</span><span class="sl">CURRENT WEEK</span></div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="showMonth(0)">MONTH 1 — APR</button>
+  <button class="tab" onclick="showMonth(1)">MONTH 2 — MAY</button>
+  <button class="tab" onclick="showMonth(2)">MONTH 3 — JUN</button>
+  <button class="tab" onclick="showMonth(3)">MONTH 4 — JUL</button>
+</div>
+
+<div id="m0" class="month active"></div>
+<div id="m1" class="month"></div>
+<div id="m2" class="month"></div>
+<div id="m3" class="month"></div>
+
+<!-- SAVE BANNER -->
+<div class="save-banner" id="saveBanner" onclick="saveAll()">💾 SAVE PROGRESS</div>
+
+<script>
+// ─── WORKOUT DATABASE ─────────────────────────────────────────────────────────
+const phases = [
+  {
+    name:'PHASE 1 — FOUNDATION & ADAPTATION',
+    days:[
+      { type:'PUSH', color:'var(--push-c)', focus:'PUSH — CHEST + SHOULDERS + TRICEPS',
+        ex:'DB Chest Press 3×12  •  Incline DB Press 3×12  •  Lateral Raise 3×15  •  Front Raise 3×12  •  Overhead DB Press 3×12  •  Tricep Kickback 3×15',
+        walkDur:'45 MIN WALK', walkNote:'Steady pace, flat terrain' },
+      { type:'AGILITY', color:'var(--agility-c)', focus:'AGILITY LADDER — BASIC PATTERNS',
+        ex:'1-in-1-out ×3  •  2-in-2-out ×3  •  Lateral shuffle ×3  •  Hopscotch ×3  •  Single-leg hops ×3  •  T-drill ×3 (30s each, 3 rounds)',
+        walkDur:'45 MIN WALK', walkNote:'Post-agility steady walk' },
+      { type:'PULL', color:'var(--pull-c)', focus:'PULL — BACK + BICEPS + REAR DELT',
+        ex:'DB Row 3×12  •  Lat Pulldown 3×12  •  Seated Cable Row 3×12  •  Face Pull 3×15  •  Rear Delt Fly 3×15  •  Hammer Curl 3×12',
+        walkDur:'45 MIN WALK', walkNote:'Steady pace, flat terrain' },
+      { type:'STEP', color:'var(--step-c)', focus:'STEP BOARD — BASIC VARIATIONS',
+        ex:'Basic Step-Up ×3  •  Side Step ×3  •  Step & Tap ×3  •  Over-the-Top ×3  •  Knee Lift Step ×3  •  L-Step ×3 (45s each, 3 rounds)',
+        walkDur:'45 MIN WALK', walkNote:'Post-step board steady walk' },
+      { type:'CORE', color:'var(--core-c)', focus:'CORE + CARDIO CIRCUIT',
+        ex:'Plank 3×30s  •  Crunches 3×15  •  Leg Raise 3×12  •  Bird Dog 3×12  •  Dead Bug 3×10  •  Mountain Climber 3×20',
+        walkDur:'60 MIN WALK', walkNote:'Longer walk — active cardio day' },
+      { type:'FLEX', color:'var(--flex-c)', focus:'FULL BODY FLEXIBILITY + MOBILITY',
+        ex:'Hip Flexor Stretch 2min  •  Hamstring Stretch 2min  •  Pigeon Pose 2min  •  Shoulder Stretch 2min  •  Cat-Cow 2min  •  Child\'s Pose 2min  •  Spinal Twist 2min  •  Foam Roll',
+        walkDur:'30 MIN WALK', walkNote:'Light gentle walk only' }
+    ]
+  },
+  {
+    name:'PHASE 2 — FAT BURN INTENSIFY',
+    days:[
+      { type:'PUSH', color:'var(--push-c)', focus:'PUSH — STRENGTH + VOLUME',
+        ex:'Barbell Chest Press 4×10  •  Cable Fly 3×12  •  Arnold Press 4×10  •  Lateral Raise 4×15  •  Tricep Pushdown 4×12  •  Dips (assisted) 3×10',
+        walkDur:'50 MIN BRISK WALK', walkNote:'Elevated pace, arm swing' },
+      { type:'AGILITY', color:'var(--agility-c)', focus:'AGILITY LADDER — SPEED PATTERNS',
+        ex:'Icky Shuffle ×4  •  Crossover Step ×4  •  Lateral In-Out ×4  •  High Knee Run-Through ×4  •  Ali Shuffle ×4  •  Snake Drill ×4 (30s on/15s off, 4 rounds)',
+        walkDur:'50 MIN BRISK WALK', walkNote:'Brisk post-agility recovery walk' },
+      { type:'PULL', color:'var(--pull-c)', focus:'PULL — HEAVY BACK + ARMS',
+        ex:'Barbell Row 4×10  •  Wide Lat Pulldown 4×10  •  Single-Arm Row 4×10  •  Cable Row 4×10  •  Rear Delt Machine 3×15  •  Barbell Curl 4×10',
+        walkDur:'50 MIN BRISK WALK', walkNote:'Elevated pace, flat terrain' },
+      { type:'STEP', color:'var(--step-c)', focus:'STEP BOARD — CARDIO COMBOS',
+        ex:'Power Step-Up ×4  •  Step Knee Drive ×4  •  Lateral Step Touch ×4  •  Box Tap ×4  •  Step-Up to Balance ×4  •  Reverse Step Lunge ×4 (40s on/20s off, 4 rounds)',
+        walkDur:'50 MIN BRISK WALK', walkNote:'Brisk post-step board walk' },
+      { type:'CORE', color:'var(--core-c)', focus:'CORE CIRCUIT + CARDIO FINISHER',
+        ex:'Russian Twist 3×20  •  Hanging Knee Raise 3×15  •  Bicycle Crunch 3×20  •  Cable Crunch 3×15  •  Side Plank 3×30s  •  Plank to Downdog 3×10  +  15min jog intervals',
+        walkDur:'60 MIN BRISK WALK', walkNote:'Brisk — longest cardio session' },
+      { type:'FLEX', color:'var(--flex-c)', focus:'FULL BODY FLEXIBILITY + YOGA FLOW',
+        ex:'Sun Salutation ×3  •  Deep Hip Flexor 3min  •  Figure-4 Stretch 2min  •  Thread-the-Needle 2min  •  Doorway Chest Stretch 2min  •  Seated Forward Fold 3min  •  Foam Roll legs + back',
+        walkDur:'30 MIN WALK', walkNote:'Light easy walk' }
+    ]
+  },
+  {
+    name:'PHASE 3 — POWER SHRED',
+    days:[
+      { type:'PUSH', color:'var(--push-c)', focus:'PUSH — POWER + SUPERSETS',
+        ex:'Bench Press 5×8 SS Cable Fly 5×12  •  Military Press 4×8 SS Lateral Raise 4×15  •  Tricep Dip 4×10 SS Pushdown 4×12  •  DB Pullover 3×12',
+        walkDur:'55 MIN POWER WALK', walkNote:'Power walk — incline if possible' },
+      { type:'AGILITY', color:'var(--agility-c)', focus:'AGILITY LADDER — COMPLEX DRILLS',
+        ex:'Carioca ×4  •  Lateral Bound + Ladder ×4  •  Diagonal Run ×4  •  5-10-5 Shuttle ×4  •  Hopscotch Speed ×4  •  Reactive Sprint ×4 (25s all-out/15s rest, 5 rounds)',
+        walkDur:'55 MIN POWER WALK', walkNote:'Power walk post-drills' },
+      { type:'PULL', color:'var(--pull-c)', focus:'PULL — POWER BACK SUPERSETS',
+        ex:'Deadlift 4×8 SS Pull-up 4×8  •  Barbell Row 4×8 SS Face Pull 4×15  •  Single-Arm Cable Row 4×10 SS Rear Delt 4×15  •  EZ Bar Curl 4×10',
+        walkDur:'55 MIN POWER WALK', walkNote:'Incline power walk' },
+      { type:'STEP', color:'var(--step-c)', focus:'STEP BOARD — POWER + PLYOMETRICS',
+        ex:'Jump Step-Up ×5  •  Lateral Power Step ×5  •  Step Burpee ×5  •  Single-Leg Step Drive ×5  •  Speed Over-Top ×5  •  Step + Squat Combo ×5 (35s/25s rest, 5 rounds)',
+        walkDur:'55 MIN POWER WALK', walkNote:'Power walk post-step training' },
+      { type:'CORE', color:'var(--core-c)', focus:'CORE POWER + HIIT CARDIO',
+        ex:'Dragon Flag 3×10  •  V-Up 3×15  •  Ab Wheel 3×12  •  Cable Wood Chop 3×15  •  Weighted Plank 3×45s  •  Side Plank Rotation 3×10  +  20min HIIT walk-sprint intervals',
+        walkDur:'60 MIN POWER WALK', walkNote:'HIIT walk — 2min fast / 1min slow' },
+      { type:'FLEX', color:'var(--flex-c)', focus:'FULL BODY FLEXIBILITY + DEEP STRETCH',
+        ex:'Vinyasa Flow ×3 rounds  •  King Pigeon Prep 3min  •  Lizard Pose 2min each  •  Extended Triangle 2min  •  Reclined Spinal Twist 3min  •  Shoulder Capsule Stretch 2min  •  Foam Roll + Lacrosse Ball',
+        walkDur:'30 MIN WALK', walkNote:'Easy recovery walk' }
+    ]
+  },
+  {
+    name:'PHASE 4 — PEAK REVEAL',
+    days:[
+      { type:'PUSH', color:'var(--push-c)', focus:'PUSH — PEAK DROP SETS',
+        ex:'Chest Press Drop Set 4×(10→8→6)  •  Cable Fly 4×12  •  Arnold Press Drop Set 4×(10→8)  •  Lateral Raise 5×15  •  Overhead Extension 4×12  •  Diamond Push-Up 3×15',
+        walkDur:'60 MIN INCLINE WALK', walkNote:'Incline 5–8% — peak cardio' },
+      { type:'AGILITY', color:'var(--agility-c)', focus:'AGILITY LADDER — MAX SPEED CIRCUITS',
+        ex:'Max-speed ladder run ×5  •  Reverse run-through ×5  •  Lateral leap + ladder ×5  •  Explosive in-out ×5  •  Full court drill ×5  •  Competition-pace circuit ×5 (20s max/10s rest, 6 rounds)',
+        walkDur:'60 MIN INCLINE WALK', walkNote:'Peak incline power walk' },
+      { type:'PULL', color:'var(--pull-c)', focus:'PULL — PEAK VOLUME MAX',
+        ex:'Deadlift 5×6 Heavy  •  Wide Pulldown 5×8  •  Barbell Row 5×8  •  Face Pull 4×20  •  Reverse Fly 4×15  •  Incline Curl 4×10  •  Hammer Curl 4×12',
+        walkDur:'60 MIN INCLINE WALK', walkNote:'Incline power walk' },
+      { type:'STEP', color:'var(--step-c)', focus:'STEP BOARD — PEAK INTENSITY',
+        ex:'Max-speed step taps ×5  •  Explosive jump overs ×5  •  Single-leg power drive ×5  •  Lateral speed step ×5  •  Step-up to overhead ×5  •  Full combo finisher ×5 (30s max/15s, 5 rounds)',
+        walkDur:'60 MIN INCLINE WALK', walkNote:'Peak step + incline walk' },
+      { type:'CORE', color:'var(--core-c)', focus:'CORE PEAK + SPRINT CARDIO',
+        ex:'Weighted Crunch 4×15  •  Dragon Flag 4×10  •  Cable Oblique Twist 4×15  •  Plank 5×60s  •  V-Up to Tuck 4×15  •  Ab Wheel Roll-out 4×12  +  25min walk-sprint intervals',
+        walkDur:'60 MIN INCLINE WALK', walkNote:'Sprint 30s / Walk 90s × 15 rounds' },
+      { type:'FLEX', color:'var(--flex-c)', focus:'FULL BODY FLEXIBILITY — PEAK RECOVERY',
+        ex:'Full Vinyasa ×4 rounds  •  Yin Yoga Lower Body 15min  •  Upper Body Yin 10min  •  Hip + Glute Deep Release 10min  •  Full Spine Mobility  •  Breathwork 5min  •  Foam Roll — celebrate progress!',
+        walkDur:'30 MIN WALK', walkNote:'Gentle recovery — you earned it!' }
+    ]
+  }
+];
+
+const allMonths = [
+  { label:'APRIL 2026',  year:2026, month:3, phaseIdx:0 },
+  { label:'MAY 2026',    year:2026, month:4, phaseIdx:1 },
+  { label:'JUNE 2026',   year:2026, month:5, phaseIdx:2 },
+  { label:'JULY 2026',   year:2026, month:6, phaseIdx:3 },
+];
+const targets = ['63.5 KG','60.5 KG','57.5 KG','55 KG'];
+const phaseGoals = ['−2 KG','−3 KG','−3 KG','−2 KG'];
+const programStart = new Date(2026,3,1);
+
+function getDOW(date){ return (date.getDay()+6)%7; } // 0=Mon…6=Sun
+function daysInMonth(y,m){ return new Date(y,m+1,0).getDate(); }
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+// Persistent: uses localStorage keyed to Vandhana tracker
+const STORE_KEY = 'rb_vandhana_v3';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORE_KEY)||'{}'); } catch(e){}
+
+function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){} }
+
+// ─── BUILD ────────────────────────────────────────────────────────────────────
+function build(){
+  allMonths.forEach((mo,mi) => {
+    const container = document.getElementById(`m${mi}`);
+    const phase = phases[mo.phaseIdx];
+    const days = daysInMonth(mo.year,mo.month);
+    const monthDays = [];
+    for(let d=1;d<=days;d++){
+      const date = new Date(mo.year,mo.month,d);
+      monthDays.push({date,d,dow:getDOW(date)});
+    }
+    // Split into Mon-Sun weeks
+    let weeks=[], cur=[];
+    monthDays.forEach(day => {
+      cur.push(day);
+      if(day.dow===6){ weeks.push(cur); cur=[]; }
+    });
+    if(cur.length) weeks.push(cur);
+
+    let html = `
+      <div class="phase-badge">⚡ ${phase.name}</div>
+      <div class="month-top">
+        <div>
+          <div class="month-title">${mo.label.split(' ')[0]}<small>${mo.label.split(' ')[1]}</small></div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-label"><span>MONTHLY PROGRESS</span><span id="pct-${mi}">0%</span></div>
+          <div class="prog-track"><div class="prog-fill" id="fill-${mi}"></div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;">
+        <div style="background:#fff;border:1px solid var(--border2);border-radius:6px;padding:8px 18px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.06);">TARGET WEIGHT: <span style="color:var(--fire);font-size:14px;">${targets[mi]}</span></div>
+        <div style="background:#fff;border:1px solid var(--border2);border-radius:6px;padding:8px 18px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.06);">PHASE GOAL: <span style="color:var(--gold);font-size:14px;">${phaseGoals[mi]}</span></div>
+      </div>
+    `;
+
+    weeks.forEach((week,wi) => {
+      const firstD = week[0].date, lastD = week[week.length-1].date;
+      const fmt = d => `${d.getDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}`;
+      const daysSince = Math.floor((firstD - programStart)/86400000);
+      const globalWeek = Math.max(1, Math.floor(daysSince/7)+1);
+
+      html += `<div class="week-block">
+        <div class="week-head">
+          <span class="wn">WEEK ${globalWeek}</span>
+          <span class="wd">${fmt(firstD)} — ${fmt(lastD)}</span>
+        </div>
+        <div class="col-head">
+          <div class="ch">DATE</div>
+          <div class="ch" style="padding:10px 4px;font-size:8px;">TYPE</div>
+          <div class="ch">💪 WORKOUT (1 HR)</div>
+          <div class="ch">🚶 WALKING</div>
+          <div class="ch">MARK ✓</div>
+        </div>`;
+
+      week.forEach(({date,d,dow}) => {
+        const key = `${mo.year}-${mo.month}-${d}`;
+        const isSun = dow===6;
+        const s = state[key]||{};
+        const wDone=s.w===1, cDone=s.c===1;
+        const rowClass = isSun?'rest-row':(wDone&&cDone?'done':(wDone||cDone?'partial':''));
+        const dayNames=['MON','TUE','WED','THU','FRI','SAT','SUN'];
+        const typeColors={PUSH:'var(--push-c)',AGILITY:'var(--agility-c)',PULL:'var(--pull-c)',STEP:'var(--step-c)',CORE:'var(--core-c)',FLEX:'var(--flex-c)'};
+        const typeShort={PUSH:'PUSH',AGILITY:'AGIL',PULL:'PULL',STEP:'STEP',CORE:'CORE',FLEX:'FLEX'};
+        const dayInfo = isSun?null:phase.days[dow];
+        const hasNote = !!(s.note && s.note.trim());
+
+        html += `<div class="day-row ${rowClass}" id="row-${key}">
+          <div class="date-cell">
+            <div class="dc-num">${d}</div>
+            <div class="dc-day">${dayNames[dow]}</div>
+          </div>
+          <div class="type-stripe">
+            <div class="ts-inner" style="background:${isSun?'rgba(156,163,175,.12)':`${dayInfo?typeColors[dayInfo.type]:'#999'}18`};border-right:3px solid ${isSun?'var(--rest-c)':(dayInfo?typeColors[dayInfo.type]:'#ccc')};">
+              <span class="ts-text" style="color:${isSun?'var(--muted)':(dayInfo?typeColors[dayInfo.type]:'#ccc')}">${isSun?'REST':(dayInfo?typeShort[dayInfo.type]:'')}</span>
+            </div>
+          </div>`;
+
+        if(isSun){
+          html += `<div class="rest-span"><span class="rest-big">☁  FULL RECOVERY — REST DAY</span></div>
+          <div class="check-cell"></div>`;
+        } else {
+          html += `<div class="wo-cell">
+              <div class="wo-focus" style="color:${typeColors[dayInfo.type]}">${dayInfo.focus}</div>
+              <div class="wo-ex">${dayInfo.ex}</div>
+            </div>
+            <div class="walk-cell">
+              <div class="walk-dur" style="color:var(--gold)">${dayInfo.walkDur}</div>
+              <div class="walk-note">${dayInfo.walkNote}</div>
+            </div>
+            <div class="check-cell">
+              <div class="cg" onclick="toggle('${key}','w')">
+                <div class="cb${wDone?' on':''}" id="cw-${key}"></div>
+                <span class="cl">WORKOUT</span>
+              </div>
+              <div class="cg" onclick="toggle('${key}','c')">
+                <div class="cb walk-cb${cDone?' on':''}" id="cc-${key}"></div>
+                <span class="cl">WALK</span>
+              </div>
+              <button class="note-toggle${hasNote?' has-note':''}" id="ntbtn-${key}" onclick="toggleNote('${key}')" title="${hasNote?'Edit note':'Add note'}">${hasNote?'📝 NOTE':'+ NOTE'}</button>
+            </div>`;
+        }
+
+        html += `</div>`; // day-row
+
+        // Note row
+        if(!isSun){
+          html += `<div class="note-row${hasNote?' visible':''}" id="nrow-${key}">
+            <div class="note-wrap">
+              <input class="note-input" id="ninput-${key}" type="text" placeholder="Add a note for this day… (how you felt, weight, PB, etc.)" value="${(s.note||'').replace(/"/g,'&quot;')}">
+              <button class="save-btn" onclick="saveNote('${key}')">SAVE NOTE</button>
+              <span class="saved-note" id="nsaved-${key}">✓ SAVED</span>
+            </div>
+          </div>`;
+        }
+      });
+
+      html += `</div>`; // week-block
+    });
+
+    container.innerHTML = html;
+  });
+  updateStats();
+}
+
+// ─── TOGGLE ───────────────────────────────────────────────────────────────────
+let pendingSave = false;
+function toggle(key,type){
+  if(!state[key]) state[key]={};
+  state[key][type] = state[key][type]===1?0:1;
+  save(); // auto-save on every toggle
+
+  const cb = document.getElementById(`c${type}-${key}`);
+  if(cb){ state[key][type]?cb.classList.add('on'):cb.classList.remove('on'); }
+
+  const row = document.getElementById(`row-${key}`);
+  if(row){
+    const s = state[key];
+    row.classList.remove('done','partial');
+    if(s.w&&s.c) row.classList.add('done');
+    else if(s.w||s.c) row.classList.add('partial');
+  }
+  updateStats();
+}
+
+// ─── NOTES ────────────────────────────────────────────────────────────────────
+function toggleNote(key){
+  const nrow = document.getElementById(`nrow-${key}`);
+  if(!nrow) return;
+  nrow.classList.toggle('visible');
+  if(nrow.classList.contains('visible')){
+    const inp = document.getElementById(`ninput-${key}`);
+    if(inp) setTimeout(()=>inp.focus(),50);
+  }
+}
+
+function saveNote(key){
+  const inp = document.getElementById(`ninput-${key}`);
+  if(!inp) return;
+  if(!state[key]) state[key]={};
+  state[key].note = inp.value;
+  save();
+  // Update button
+  const btn = document.getElementById(`ntbtn-${key}`);
+  if(btn){
+    btn.textContent = inp.value.trim() ? '📝 NOTE' : '+ NOTE';
+    btn.classList.toggle('has-note', !!inp.value.trim());
+  }
+  // Flash saved
+  const saved = document.getElementById(`nsaved-${key}`);
+  if(saved){ saved.style.display='inline'; setTimeout(()=>saved.style.display='none',2000); }
+}
+
+// ─── STATS ────────────────────────────────────────────────────────────────────
+function updateStats(){
+  let totalComplete=0, woCount=0, walkCount=0, totalWorkdays=0;
+  allMonths.forEach((mo,mi) => {
+    const days=daysInMonth(mo.year,mo.month);
+    let mDone=0, mTotal=0;
+    for(let d=1;d<=days;d++){
+      const dow=getDOW(new Date(mo.year,mo.month,d));
+      if(dow===6) continue;
+      mTotal++; totalWorkdays++;
+      const s=state[`${mo.year}-${mo.month}-${d}`]||{};
+      if(s.w) woCount++;
+      if(s.c) walkCount++;
+      if(s.w&&s.c){ mDone++; totalComplete++; }
+    }
+    const pct=mTotal>0?Math.round(mDone/mTotal*100):0;
+    const fill=document.getElementById(`fill-${mi}`);
+    const pctEl=document.getElementById(`pct-${mi}`);
+    if(fill) fill.style.width=pct+'%';
+    if(pctEl) pctEl.textContent=pct+'%';
+  });
+
+  const overallPct=totalWorkdays>0?Math.round((woCount+walkCount)/(totalWorkdays*2)*100):0;
+
+  // Streak
+  let streak=0;
+  const today=new Date();
+  let chk=new Date(today);
+  for(let i=0;i<120;i++){
+    if(i>0) chk.setDate(chk.getDate()-1);
+    const dow=getDOW(chk);
+    if(dow===6) continue;
+    const k=`${chk.getFullYear()}-${chk.getMonth()}-${chk.getDate()}`;
+    const s=state[k]||{};
+    if(s.w&&s.c) streak++;
+    else if(i>0) break;
+  }
+
+  const daysSince=Math.floor((today-programStart)/86400000);
+  const currentWeek=Math.max(1,Math.min(16,Math.floor(daysSince/7)+1));
+
+  document.getElementById('s-total').textContent=totalComplete;
+  document.getElementById('s-wo').textContent=woCount;
+  document.getElementById('s-walk').textContent=walkCount;
+  document.getElementById('s-streak').textContent=streak;
+  document.getElementById('s-pct').textContent=overallPct+'%';
+  document.getElementById('s-week').textContent='W'+currentWeek;
+}
+
+// ─── SAVE ALL (explicit) ──────────────────────────────────────────────────────
+function saveAll(){
+  save();
+  const btn=document.getElementById('saveBanner');
+  btn.textContent='✓ ALL PROGRESS SAVED';
+  btn.style.background='var(--green)';
+  setTimeout(()=>{
+    btn.textContent='💾 SAVE PROGRESS';
+    btn.style.background='var(--fire)';
+    btn.classList.remove('show');
+  },2500);
+}
+
+// Show save banner on any interaction
+document.addEventListener('click',()=>{
+  document.getElementById('saveBanner').classList.add('show');
+});
+
+// ─── TABS ─────────────────────────────────────────────────────────────────────
+function showMonth(i){
+  document.querySelectorAll('.month').forEach((el,idx)=>el.classList.toggle('active',idx===i));
+  document.querySelectorAll('.tab').forEach((el,idx)=>el.classList.toggle('active',idx===i));
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+build();
+const today=new Date();
+const autoMonth=allMonths.findIndex(m=>m.year===today.getFullYear()&&m.month===today.getMonth());
+if(autoMonth>=0) showMonth(autoMonth);
+</script>
+</body>
+</html>
